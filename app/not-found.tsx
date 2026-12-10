@@ -7,10 +7,11 @@ export default function NotFound() {
       <div className="w-full max-w-xl">
         <EmptyState
           title="Page not found"
-          description="This Seraph Nexus page may have moved, expired, or is not available to your account."
+          description="This page may have moved, expired, or is not available."
           action={
             <div className="flex flex-wrap gap-3">
-              <Link href="/explore" className="btn-primary px-4 py-2 text-sm font-medium">
+              <Link href="/" className="btn-primary px-4 py-2 text-sm font-medium">SeraphCore home</Link>
+              <Link href="/explore" className="btn-secondary px-4 py-2 text-sm font-medium">
                 Explore businesses
               </Link>
               <Link href="/login" className="btn-secondary px-4 py-2 text-sm font-medium">

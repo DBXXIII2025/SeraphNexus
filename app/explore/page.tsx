@@ -1,4 +1,4 @@
-import { companyMetadata } from "@/lib/companySeo";
+import { nexusMetadata } from "@/lib/companySeo";
 import { createClient } from "@/lib/supabase/server";
 import {
   PUBLIC_EXPLORE_BUSINESSES_SELECT,
@@ -8,7 +8,12 @@ import { getPlatformSettings } from "@/lib/platformSettings";
 import ExploreClient from "./ExploreClient";
 import { isMissingServiceCategoryColumnError } from "@/lib/serviceCategories";
 
-export const metadata = companyMetadata("Explore businesses","Browse published services, restaurants, rentals, shops and creators on SeraphNexus.","/explore");
+const categories:Record<string,string>={services:"Local services",rentals:"Rentals and stays",shops:"Shops and creators",food:"Food and restaurants"};
+export async function generateMetadata({searchParams}:{searchParams:Promise<{category?:string}>}){
+ const category=(await searchParams).category;
+ const label=typeof category==="string"&&Object.prototype.hasOwnProperty.call(categories,category)?categories[category]:null;
+ return nexusMetadata(label||"Explore businesses",label?"Discover "+label.toLowerCase()+" on the SeraphNexus marketplace.":"Browse published services, restaurants, rentals, shops and creators on SeraphNexus.",label?"/explore?category="+category:"/explore");
+}
 
 export default async function ExplorePage() {
   const supabase = await createClient();
