@@ -3,10 +3,14 @@ import {createAdminClient} from "@/lib/supabase/server";
 import {sendEmail} from "@/lib/emailProvider";
 import {companyServices} from "@/lib/companySite";
 
+export function companyInquiryEnabled(){
+ return process.env.VERCEL_ENV !== "preview" || process.env.COMPANY_INQUIRY_STAGING_ENABLED === "true";
+}
 export const inquiryStatuses = ["new","contacted","qualified","won","closed"] as const;
 const escapeHtml = (s:string) => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c] || c));
 
 export async function deliverCompanyInquiry(id:string, kind:"owner"|"customer") {
+ if(!companyInquiryEnabled())return;
  const db=createAdminClient();
  const state=kind==="owner"?"owner_email_status":"customer_email_status";
  const attempt=kind==="owner"?"owner_attempt_at":"customer_attempt_at";

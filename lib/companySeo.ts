@@ -16,7 +16,7 @@ export function companyMetadata(title: string, description: string, path: string
 }
 export const organization = {
   "@context": "https://schema.org", "@type": "Organization", "@id": ORGANIZATION_ID,
-  name: COMPANY_NAME, url: SITE_URL, logo: SITE_URL + "/seraphcore-logo.webp",
+  name: COMPANY_NAME, url: SITE_URL, contactPoint: {"@type":"ContactPoint",contactType:"sales",url:SITE_URL+"/contact",areaServed:"US"}, logo: SITE_URL + "/seraphcore-logo.webp",
   description: "Technology business providing AI engineering, software development, websites and digital growth services.",
   areaServed: [{ "@type": "Place", name: "Rio Grande Valley, Texas" }, { "@type": "Country", name: "United States" }],
 };

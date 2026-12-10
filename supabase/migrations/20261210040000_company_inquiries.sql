@@ -23,7 +23,10 @@ returns text language plpgsql security invoker set search_path = '' as $$
 begin
  perform pg_catalog.pg_advisory_xact_lock(81260129);
  if exists(select 1 from public.company_inquiries where id=p_id) then
-   return 'duplicate';
+   if exists(select 1 from public.company_inquiries where id=p_id and name=p_name and business=p_business and email=lower(p_email) and service=p_service and budget=p_budget and goals=p_goals and campaign=p_campaign) then
+     return 'duplicate';
+   end if;
+   return 'conflict';
  end if;
  if (select count(*) from public.company_inquiries where created_at > now()-interval '1 hour') >= 100
  or (select count(*) from public.company_inquiries where lower(email)=lower(p_email) and created_at > now()-interval '1 hour') >= 3 then

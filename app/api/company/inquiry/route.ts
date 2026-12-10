@@ -1,12 +1,13 @@
 import {NextResponse} from "next/server";
 import {createAdminClient} from "@/lib/supabase/server";
-import {deliverCompanyInquiry} from "@/lib/companyInquiries";
+import {deliverCompanyInquiry,companyInquiryEnabled} from "@/lib/companyInquiries";
 import {after} from "next/server";
 import {cleanCampaign} from "@/lib/campaignAttribution";
 import {companyServices} from "@/lib/companySite";
 const budgets=["Not decided","Under $500","$500–$1,500","$1,500–$5,000","$5,000+"];
 const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function POST(req:Request){
+ if(!companyInquiryEnabled())return NextResponse.json({error:"Inquiry submission is disabled in this preview."},{status:503});
  const origin=req.headers.get("origin");if(!origin||origin!==new URL(req.url).origin&&origin!=="https://seraphnexus.com")return NextResponse.json({error:"Invalid request origin."},{status:403});
  if(!req.headers.get("content-type")?.startsWith("application/json"))return NextResponse.json({error:"Invalid request format."},{status:415});
  try{
@@ -22,6 +23,7 @@ export async function POST(req:Request){
  const db=createAdminClient();
  const {data:result,error}=await db.rpc("capture_company_inquiry",{p_id:id,p_name:name,p_business:business,p_email:email,p_service:service,p_budget:budget,p_goals:goals,p_campaign:cleanCampaign(d.campaign)});
  if(error) return NextResponse.json({error:"Inquiry storage is temporarily unavailable. Please retry."},{status:503});
+ if(result==="conflict")return NextResponse.json({error:"This request identifier was used for a different inquiry. Please review and submit again."},{status:409});
  if(result==="limited") return NextResponse.json({error:"Too many inquiries. Please try again later."},{status:429});
  if(result!=="created"&&result!=="duplicate")return NextResponse.json({error:"Unable to save inquiry."},{status:503});
  if(result==="created") after(async()=>{await Promise.allSettled([deliverCompanyInquiry(id,"owner"),deliverCompanyInquiry(id,"customer")]);});
