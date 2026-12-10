@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { companyServices, serviceContent } from "@/lib/companySite";
-import { companyMetadata, breadcrumb, ORGANIZATION_ID, SITE_URL } from "@/lib/companySeo";
+import { companyMetadata, breadcrumb, ORGANIZATION_ID, SITE_URL, organization } from "@/lib/companySeo";
 import StructuredData from "@/components/company/StructuredData";
 import { CompanyPage, ProjectCTA } from "@/components/company/CompanyPage";
 type Props={params:Promise<{slug:string}>};

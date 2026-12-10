@@ -34,6 +34,7 @@ const PLATFORM_OWNER_NAV: NavGroup[] = [
       { href: "/admin/dashboard", label: "Dashboard" },
       { href: "/admin/businesses", label: "Businesses" },
       { href: "/admin/revenue", label: "Revenue" },
+      { href: "/admin/company-inquiries", label: "SeraphCore Inquiries" },
     ],
   },
   {

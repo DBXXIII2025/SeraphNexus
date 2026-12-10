@@ -177,7 +177,7 @@ export default function NavbarClient({
       </div>
       <nav aria-label="Mobile navigation" className="flex flex-wrap items-center justify-center gap-1 border-t border-[var(--border-soft)] px-3 py-2 lg:hidden">
         <a href="/" className={getLinkClass("ghost", false)}>SeraphCore</a>
-        <Link href="/explore" className={getLinkClass("ghost", exploreActive)}>Marketplace</Link>
+        <details className="relative"><summary className={getLinkClass("ghost",exploreActive)+" cursor-pointer"}>Marketplace ▾</summary><div className="absolute left-0 top-full z-50 grid min-w-40 gap-1 rounded-xl border border-[var(--border-soft)] bg-[var(--surface)] p-2 shadow-lg">{[["/explore","All businesses"],["/explore?category=services","Services"],["/explore?category=rentals","Rentals"],["/explore?category=shops","Shops"],["/explore?category=food","Food"]].map(([href,label])=><Link key={href} href={href} className={getLinkClass("ghost",false)}>{label}</Link>)}</div></details>
         <Link href="/nexus#features" className={getLinkClass("ghost", false)}>For businesses</Link>
         <Link href="/pricing" className={getLinkClass("ghost", pathname.startsWith("/pricing"))}>Pricing</Link>
         {actionLinks.map((item) => (

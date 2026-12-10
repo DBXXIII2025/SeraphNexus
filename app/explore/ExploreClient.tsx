@@ -1,4 +1,6 @@
 "use client";
+import Link from "next/link";
+import {useSearchParams} from "next/navigation";
 
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
@@ -51,16 +53,9 @@ export default function ExploreClient({
   settings: PlatformSettings;
 }) {
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState<MarketplaceCategory>("all");
-  useEffect(() => {
-    const syncCategory = () => {
-      const requested = new URLSearchParams(window.location.search).get("category");
-      setCategory(CATEGORY_PILLS.some((pill) => pill.id === requested) ? requested as MarketplaceCategory : "all");
-    };
-    syncCategory();
-    window.addEventListener("popstate", syncCategory);
-    return () => window.removeEventListener("popstate", syncCategory);
-  }, []);
+  const query=useSearchParams();
+  const requested=query.get("category");
+  const category:MarketplaceCategory=CATEGORY_PILLS.some(p=>p.id===requested)?requested as MarketplaceCategory:"all";
   const [serviceCategory, setServiceCategory] = useState<ServiceCategory | "all">("all");
   const deferredSearch = useDeferredValue(search.trim().toLowerCase());
   const trackedPageViewRef = useRef(false);
@@ -143,7 +138,7 @@ export default function ExploreClient({
         </section>
         <nav aria-label="Marketplace categories" className="my-8 flex flex-wrap items-center justify-center gap-2">
           {CATEGORY_PILLS.map((pill) => (
-            <button key={pill.id} type="button" aria-pressed={category === pill.id} onClick={() => { setCategory(pill.id); window.history.replaceState(null, "", pill.id === "all" ? "/explore" : `/explore?category=${pill.id}`); }} className={category === pill.id ? "rounded-full border border-[#c5a4ff] bg-[#c5a4ff] px-5 py-2.5 text-sm font-semibold text-[#170e24]" : "rounded-full border border-[#352b43] bg-[#15111e] px-5 py-2.5 text-sm font-medium text-[#f5f1fa] transition hover:bg-[#251b33]"}>{pill.label} <span className="ml-1 text-xs opacity-70">{categoryCounts[pill.id]}</span></button>
+            <Link key={pill.id} aria-current={category===pill.id?"page":undefined} scroll={false} href={pill.id==="all"?"/explore":"/explore?category="+pill.id} className={category === pill.id ? "rounded-full border border-[#c5a4ff] bg-[#c5a4ff] px-5 py-2.5 text-sm font-semibold text-[#170e24]" : "rounded-full border border-[#352b43] bg-[#15111e] px-5 py-2.5 text-sm font-medium text-[#f5f1fa] transition hover:bg-[#251b33]"}>{pill.label} <span className="ml-1 text-xs opacity-70">{categoryCounts[pill.id]}</span></Link>
           ))}
         </nav>
         {category === "services" ? <div className="mb-8 flex justify-center"><label className="text-sm font-medium text-[#c1b8cd]">Service type <select value={serviceCategory} onChange={(event) => setServiceCategory(event.target.value as ServiceCategory | "all")} className="ml-3 rounded-full border border-[#4a3b60] bg-[#15111e] px-4 py-2 text-[#f5f1fa]"><option value="all">All services</option>{SERVICE_CATEGORY_OPTIONS.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select></label></div> : null}

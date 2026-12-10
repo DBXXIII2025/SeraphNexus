@@ -13,6 +13,7 @@ export async function publicBusinessMetadata(slug:string):Promise<Metadata> {
   const url=SITE_URL+route.href;
   const description=String(data.description||"").replace(/\s+/g," ").trim().slice(0,200)||("Explore "+data.name+" on the SeraphNexus marketplace.");
   const title=data.name+" | SeraphNexus";
-  return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:true,follow:true},openGraph:{type:"website",siteName:"SeraphNexus",title,description,url,images:[{url:"/api/social-image",width:1200,height:630,alt:"SeraphCore Technologies"}]},twitter:{card:"summary_large_image",title,description,images:["/api/social-image"]}};
+   const image="/api/social-image?business="+encodeURIComponent(data.slug);
+  return {title:{absolute:title},description,alternates:{canonical:url},robots:{index:true,follow:true},openGraph:{type:"website",siteName:"SeraphNexus",title,description,url,images:[{url:image,width:1200,height:630,alt:data.name+" on SeraphNexus"}]},twitter:{card:"summary_large_image",title,description,images:[image]}};
  } catch {return {title:"Business unavailable",robots:{index:false,follow:false}};}
 }

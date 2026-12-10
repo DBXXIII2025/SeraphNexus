@@ -3,6 +3,8 @@ export type EmailMessage = {
   subject: string;
   html: string;
   text?: string;
+  replyTo?: string;
+  idempotencyKey?: string;
 };
 
 function getResendFromAddress() {
@@ -19,9 +21,11 @@ export async function sendEmail(message: EmailMessage) {
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    ...(message.idempotencyKey ? {signal:AbortSignal.timeout(8000)} : {}),
     headers: {
       Authorization: `Bearer ${apiKey}`,
       "Content-Type": "application/json",
+      ...(message.idempotencyKey ? {"Idempotency-Key": message.idempotencyKey} : {}),
     },
     body: JSON.stringify({
       from,
@@ -29,6 +33,7 @@ export async function sendEmail(message: EmailMessage) {
       subject: message.subject,
       html: message.html,
       text: message.text,
+      reply_to: message.replyTo,
     }),
   });
 

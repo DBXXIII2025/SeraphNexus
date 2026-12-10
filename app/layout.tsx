@@ -1,6 +1,6 @@
 import "./globals.css";
 import { headers } from "next/headers";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -12,12 +12,12 @@ import LegalBrandingNotice from "@/components/legal/LegalBrandingNotice";
 
 export const metadata: Metadata = {
   title: {
-    default: "Seraph Nexus | Business operations and checkout platform",
+    default: "SeraphCore Technologies | AI, software and web development",
     template: "%s | Seraph Nexus",
   },
   description:
     "Run bookings, services, rentals, products, orders, promotions, customer messages, and checkout from one business workspace.",
-  applicationName: "Seraph Nexus",
+  applicationName: "SeraphCore Technologies",
   metadataBase: new URL("https://seraphnexus.com"),
   openGraph: {
     type: "website",
@@ -69,7 +69,7 @@ export default async function RootLayout({
         <div className="app-root-shell flex flex-col bg-[var(--page-bg)] text-[var(--text-main)]">
           <RouteShell initialCompany={isCompanyPage} platformHeader={!hideGlobalHeader ? <Navbar /> : null} platformFooter={!hideGlobalFooter ? <footer className="site-legal-footer"><div className="public-container"><LegalBrandingNotice /></div></footer> : null}>{children}</RouteShell>
         </div>
-        <CampaignCapture />
+        <Suspense fallback={null}><CampaignCapture /></Suspense>
         <Analytics />
         <SpeedInsights />
       </body>
